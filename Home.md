@@ -266,7 +266,7 @@ Any desired functions or constants to import should be listed in `SYMBOLS`
 
 - **`:constants`** - Color and style constants
 
-    These are described in **Constants**, below.
+    These are as described in **Constants**, above.
 
 - **`:loggers`** - Logging functions
 
