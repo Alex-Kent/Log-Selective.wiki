@@ -170,11 +170,11 @@ Many terminals support 8-bit color.  To specifiy this one should use "`;NNN`"
 where `NNN` is the decimal color to use (0..255).  The available colors are:
 
     0-7     -> Standard colors:
-               BLACK, RED, GREEN, YELLOW, BLUE, MAGENTA, CYAN, WHITE
+               BLACK, RED, GREEN, YELLOW, BLUE, MAGENTA, CYAN, LIGHT_GREY *
                
     8-15    -> Bright colors:
-               BRIGHT_BLACK, BRIGHT_RED, BRIGHT_GREEN, BRIGHT_YELLOW, 
-               BRIGHT_BLUE, BRIGHT_MAGENTA, BRIGHT_CYAN, BRIGHT_WHITE
+               DARK_GREY *, BRIGHT_RED, BRIGHT_GREEN, BRIGHT_YELLOW, 
+               BRIGHT_BLUE, BRIGHT_MAGENTA, BRIGHT_CYAN, WHITE *
                
     16-231  -> 216 color cube (6x6x6)
                The equation to determine the values is:
@@ -187,6 +187,8 @@ where `NNN` is the decimal color to use (0..255).  The available colors are:
                $value = ( $value <= 0 )  ? 0
                       : ( $value >= 25 ) ? 15
                       :                    $value + 231;
+
+    * Note: ANSI calls LIGHT_GREY "white", DARK_GREY "bright black", and WHITE "bright white"
 
 Not many terminals suport 24-bit color.  To specify this one should use 
 "`;RRR;GGG;BBB`" where `RRR` is the red component, `GGG` is 
@@ -208,8 +210,9 @@ The following constants are used to specify text colors and styles:
 
          BLACK         DARK_GREY       LIGHT_GREY        WHITE
 
-     These correspond to the ANSI colors BLACK, BRIGHT\_BLACK, WHITE, and 
-     BRIGHT\_WHITE, respectively.
+     These correspond to the ANSI colors 'black', 'bright black', 'white', and 
+     'bright white', respectively.  The constant `DARK_GRAY` can also be used for 
+     `DARK_GREY` and `LIGHT_GRAY` can also be used for `LIGHT_GREY`.
 
  - Normal colors:
 
