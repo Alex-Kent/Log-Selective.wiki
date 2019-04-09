@@ -188,7 +188,8 @@ where `NNN` is the decimal color to use (0..255).  The available colors are:
                       : ( $value >= 25 ) ? 15
                       :                    $value + 231;
 
-    * Note: ANSI calls LIGHT_GREY "white", DARK_GREY "bright black", and WHITE "bright white"
+    * Note: ANSI calls LIGHT_GREY "white", DARK_GREY "bright black", and WHITE 
+            "bright white".
 
 Not many terminals suport 24-bit color.  To specify this one should use 
 "`;RRR;GGG;BBB`" where `RRR` is the red component, `GGG` is 
