@@ -4,7 +4,7 @@ Log::Selective - Selective logging to the console.
 
 # VERSION
 
-This document describes Log::Selective version 0.0.1
+This document describes Log::Selective version 0.0.2
 
 # DESCRIPTION
 
@@ -147,10 +147,9 @@ functions can be used to change this.  For example, to write all output to
 
 ### Output colors and styles
 
-The colors and styles used at each logging level is currently fixed.  In future 
-these will be settable using the `set_colors(...)` 
-function.  Custom colors and styling can, however, be specified for an 
-individual message using the long form of `LOG(...)`.
+The colors and styles used at each logging level can be set using `set_style(...)` 
+with the available styles returned by `get_styles( )`. Custom colors and styling can 
+also be specified for an individual message using the long form of `LOG(...)`.
 
 Most terminals support coloring and styling.  For those that don't one can use 
 `set_color_mode('off');` to force the use of plain text for all output.
@@ -249,6 +248,12 @@ The following constants are used to specify text colors and styles:
      Some terminals stop blinking text when the window is not focused; with `xterm` 
      blinking text might not be visible when the window does not have focus.
 
+ - Remove all styles:
+
+         NO_STYLE
+
+     This constant is be used to specify that normal-weight, unstyled text should be displayed.
+
 ### Importing functions
 
 Functions can always be called using a long form `Log::Selective->function()`.
@@ -302,7 +307,8 @@ Any desired functions or constants to import should be listed in `SYMBOLS`
         append_newlines     get_stack_trace
         no_append_newlines  get_call_trace
         no_extra_logging    get_warnings
-        set_colors          get_errors
+        get_styles          get_errors
+        set_style           
 
 For example to import all of the logging functions plus `set_verbosity` use:
 
@@ -372,7 +378,13 @@ For example to import all of the logging functions plus `set_verbosity` use:
 
 > Choose when colors and styles are used
 
-**`set_colors( \%colors )`**
+**`get_styles( )`**
+
+> Get names of available styles
+
+**`set_style( $style_name )`**
+
+**`set_style( \%style_definition )`**
 
 > Specify the colors and styles used at each log level
 
@@ -635,13 +647,39 @@ Choose when colors and styles are used
 
 By default the color mode is **'auto'**.
 
-## set\_colors( ... )
+## get\_styles( )
 
-    set_colors( \%colors );
+    @style_names = get_styles( );
+
+Get names of available styles
+
+Returns a list of available style names.
+
+## set\_style( ... )
+
+    set_style( $style_name );
+
+    set_style( \%style_definition );
 
 Specify the colors and styles used at each log level
 
-This function is currently unimplemented.
+`$style_name`
+
+> String naming the style to use.
+> 
+> Use `get_styles( )` to determine which styles are available.
+
+`%style_definition`
+
+> Reference to hash describing the style to use.
+> 
+> The keys to the hash are level definitions. Each is a numeric levels (e.g. `-2`, `0`, `3`), the value `<0` (for all undefined levels below 0), or the value `>0` (for all undefined levels above 0).
+> 
+> The values are references to three-element arrays. The first element is the foreground color and the second element is the background color. Colors are either constants or strings as described in the **Constants** and **Colors** sections, above. Colors can also be specified as `undef` in which case the default foreground or background color will be used.
+> 
+>The third element is the bitwise **OR** of the constants describing the style (see **Constants**, above). To specify no particular style use `NO_STYLE`. Available style constants are `FAINT`, `NORMAL`, and `BOLD` for the font weight, and `UNDERLINE`, `ITALIC`, and `BLINK` for text effects. For example, bold blinking text would be specified as:
+> 
+>     BOLD | BLINK
 
 ## append\_newlines( ... )
 
@@ -822,7 +860,16 @@ on your submission as it takes place. Any other comments can be sent to `akh@cpa
 
 # VERSION HISTORY
 
-**0.0.1** (2018-04-08) - Initial release
+* 0.0.2   (2018-04-10)\
+Added styles, examples
+
+  * **get_styles( )**: New function
+  * **set_style( ... )**: New function
+  * **set_colors( ... )**: Removed function
+  * **LOG( ... )**: Rewrote color and style code
+  * Added detailed usage examples
+
+* **0.0.1** (2018-04-08) - Initial release
 
 # AUTHOR
 
