@@ -842,12 +842,6 @@ Do not show a stack trace after errors
 
 ### Known issues
 
-- The colors and styles used at the various levels is fixed.
-
-    `set_colors(...)` needs to be written (it is currently a stub) and `LOG(...)` 
-    needs to be modified.
-
-- Examples need to be written.
 - Tests need to be written.
 
 ### Reporting bugs
