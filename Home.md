@@ -4,7 +4,7 @@ Log::Selective - Selective logging to the console.
 
 # VERSION
 
-This document describes Log::Selective version 0.0.2
+This document describes Log::Selective version 0.0.3
 
 # DESCRIPTION
 
@@ -248,6 +248,10 @@ The following constants are used to specify text colors and styles:
      Some terminals stop blinking text when the window is not focused; with `xterm` 
      blinking text might not be visible when the window does not have focus.
 
+ - Inverse video:
+
+         INVERSE       NO_INVERSE
+
  - Remove all styles:
 
          NO_STYLE
@@ -308,7 +312,8 @@ Any desired functions or constants to import should be listed in `SYMBOLS`
         no_append_newlines  get_call_trace
         no_extra_logging    get_warnings
         get_styles          get_errors
-        set_style           
+        set_style           unbuffer_output
+        get_style           
 
 For example to import all of the logging functions plus `set_verbosity` use:
 
@@ -388,6 +393,10 @@ For example to import all of the logging functions plus `set_verbosity` use:
 
 > Specify the colors and styles used at each log level
 
+**`get_style( )`**
+
+> Returns the name of the current style
+
 **`append_newlines(`**` $switch `**`)`**
 
 > Choose whether to append newlines to log messages
@@ -409,6 +418,10 @@ For example to import all of the logging functions plus `set_verbosity` use:
 **`errors_to( $handle )`**
 
 > Specify handle to write errors (and, by default, stack traces) to
+
+**`unbuffer_output( )`**
+
+> Unbuffer the current log, warning, and error file handles
 
 ### Stack traces
 
@@ -681,6 +694,12 @@ Specify the colors and styles used at each log level
 > 
 >     BOLD | BLINK
 
+## get\_style( )
+
+`$style_name = get_style( );`
+
+Returns the name of the current style
+
 ## append\_newlines( ... )
 
     append_newlines( );
@@ -741,6 +760,12 @@ Specify handle to write errors (and, by default, stack traces) to
 > Defaults to `\*STDERR`.
 
 Technically, this option sets the handle used for all messages at levels -2 and below.
+
+## unbuffer\_output( )
+
+`unbuffer_output( );`
+
+Unbuffer the current log, warning, and error file handles
 
 ## stack\_trace( ... )
 
@@ -854,7 +879,16 @@ on your submission as it takes place. Any other comments can be sent to `akh@cpa
 
 # VERSION HISTORY
 
-* 0.0.2   (2018-04-10)\
+* **0.0.3**   (2019-04-11)\
+Bug fixes, added functions
+
+  * Fixed typos in docs
+  * Bug fixes in **LOG()**, **WARN()**, **ERROR()**, and **set_style()**
+  * Added **get_style()**
+  * Added **unbuffer_output()**
+  * Updated `examples/getopt_long.pl`
+
+* **0.0.2**   (2019-04-10)\
 Added styles, examples
 
   * **get_styles( )**: New function
@@ -863,7 +897,8 @@ Added styles, examples
   * **LOG( ... )**: Rewrote color and style code
   * Added detailed usage examples
 
-* **0.0.1** (2018-04-08) - Initial release
+* **0.0.1** (2018-04-08)\
+Initial release
 
 # AUTHOR
 
